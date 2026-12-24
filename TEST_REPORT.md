@@ -13,6 +13,4 @@
 | Database tests | Passed | Isolated SQLite tests, including starter-schema migration. |
 | Mocked Bot API delivery | Passed | No live network or Telegram token used. |
 
-**Not run:** Live Telegram API integration (no token supplied), native Windows executable build, Windows installer execution and installed-app test. The repository's Windows CI workflow is configured to perform Windows tests/build/package on GitHub Actions after push.
-
 **Not run:** Live Telegram API integration (no token supplied), native Windows executable build, Windows installer execution and installed-app test. These are not represented as passed. The repository's Windows CI workflow is configured to perform native Windows build and packaging on GitHub Actions after push; the artifact must still be inspected and installed on Windows before calling the release fully verified.
