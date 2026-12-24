@@ -2,7 +2,7 @@
 
 ## End-user installation
 
-The intended Windows release is an Inno Setup installer built from a standalone PyInstaller folder. Download the `TELEPULSE-windows` artifact from a successful `Build Windows` GitHub Actions run, then run `TELEPULSE-Setup.exe`. The installer creates Start Menu and optional desktop shortcuts. It does not bundle a user database or token; data is kept in `%LOCALAPPDATA%\TELEPULSE` and survives application upgrades/uninstall unless manually removed.
+The intended Windows release is an Inno Setup installer built from a standalone PyInstaller folder. Download the `TELEPULSE-windows` artifact from a successful `Build Windows` GitHub Actions run; [the verified run is here](https://github.com/ayoItzzseb/TELEPULSE/actions/runs/51476388674). Then run `TELEPULSE-Setup.exe`. The installer creates Start Menu and optional desktop shortcuts. It does not bundle a user database or token; data is kept in `%LOCALAPPDATA%\TELEPULSE` and survives application upgrades/uninstall unless manually removed.
 
 Only install builds from a repository/release you trust. For a public release, publish signed binaries and checksums; the current workflow produces unsigned CI artifacts.
 
@@ -26,7 +26,7 @@ Only install builds from a repository/release you trust. For a public release, p
 
 Install Inno Setup 6, then run `build_exe.bat` from a PowerShell or Command Prompt window in the project root. The script installs development dependencies, runs the test suite, creates `dist\TELEPULSE`, then creates `dist\TELEPULSE-Setup.exe` using Inno Setup. A Windows build and installation test must be completed for each release candidate.
 
-The automated `.github/workflows/build-windows.yml` workflow performs the same steps on a GitHub-hosted Windows runner and attaches the standalone folder and installer to the workflow run as artifacts.
+The automated `.github/workflows/build-windows.yml` workflow performs the same steps on a GitHub-hosted Windows runner, silently installs the Inno Setup package, smoke-tests startup, and attaches the standalone folder and installer to the workflow run as artifacts.
 
 ## Linux development/testing
 

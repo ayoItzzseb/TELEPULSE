@@ -12,5 +12,6 @@
 | UI startup | Passed | Qt offscreen startup and graceful shutdown; six navigation pages constructed. |
 | Database tests | Passed | Isolated SQLite tests, including starter-schema migration. |
 | Mocked Bot API delivery | Passed | No live network or Telegram token used. |
+| Windows CI tests/package | Passed | GitHub-hosted Windows x64 runner; tests, PyInstaller build, Inno Setup installer build, silent install and 5-second installed-app startup smoke test all passed in [workflow run 51476388674](https://github.com/ayoItzzseb/TELEPULSE/actions/runs/51476388674). |
 
-**Not run:** Live Telegram API integration (no token supplied), native Windows executable build, Windows installer execution and installed-app test. These are not represented as passed. The repository's Windows CI workflow is configured to perform native Windows build and packaging on GitHub Actions after push; the artifact must still be inspected and installed on Windows before calling the release fully verified.
+**Not run:** Live Telegram API integration (no token supplied). The Windows CI smoke test verified silent install and successful app startup, not manual visual review or live Telegram delivery. CI artifacts are unsigned and retained by GitHub Actions for 30 days.
