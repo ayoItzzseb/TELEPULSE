@@ -39,7 +39,7 @@ jobs:
         shell: pwsh
         run: |
           $installer = (Resolve-Path 'dist/TELEPULSE-Setup.exe').Path
-          $target = Join-Path $env:RUNNER_TEMP 'TELEPULSE Installed'
+          $target = Join-Path $env:RUNNER_TEMP 'TELEPULSE_Installed'
           $install = Start-Process -FilePath $installer -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', "/DIR=$target") -Wait -PassThru
           if ($install.ExitCode -ne 0) { throw "Installer failed with exit code $($install.ExitCode)" }
           $exe = Join-Path $target 'TELEPULSE.exe'
