@@ -35,6 +35,20 @@ jobs:
       - name: Build installer
         shell: cmd
         run: '"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss'
+      - name: Install and smoke-test packaged application
+        shell: pwsh
+        run: |
+          $installer = (Resolve-Path 'dist/TELEPULSE-Setup.exe').Path
+          $target = Join-Path $env:RUNNER_TEMP 'TELEPULSE Installed'
+          $install = Start-Process -FilePath $installer -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', "/DIR=$target") -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Installer failed with exit code $($install.ExitCode)" }
+          $exe = Join-Path $target 'TELEPULSE.exe'
+          if (-not (Test-Path $exe)) { throw "Installed executable not found at $exe" }
+          $app = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 5
+          $app.Refresh()
+          if ($app.HasExited) { throw "Installed app exited during startup smoke test (exit code $($app.ExitCode))" }
+          Stop-Process -Id $app.Id -Force
       - name: Upload Windows application and installer
         uses: actions/upload-artifact@v4
         with:
